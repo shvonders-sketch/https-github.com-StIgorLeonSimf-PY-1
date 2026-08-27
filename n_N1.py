@@ -7,7 +7,13 @@ import os
 # import random
 from tkinter.messagebox import showerror
 # from pip._internal.operations import check
+
+current_path=''
+
 def choose_directory():
+    global current_path
+    current_path= path
+    e.delete(0,'end')
     folder = filedialog.askdirectory()
     e.delete(0,tk.END)
     # e.insert(0,folder)
@@ -28,6 +34,17 @@ def open_directory(path):
         mb.showerror('Показывать ошибку',err)
     print(items)
 
+def open_selected(event):
+    selection = listbox.curselection()
+    print(selection)
+    name=listbox.get(selection[0])
+    name= name[2:]
+    full_path = os.path.join(current_path,name)
+
+    if os.path.isdir(full_path):
+       open_directory(full_path)
+ def go_back():
+
 win = tk.Tk()
 win.geometry('700x500')
 win.title('Мини-проводник')
@@ -40,6 +57,7 @@ b.pack(pady=10)
 listbox=tk.Listbox(win,height=20,width=80,font='arial 10 ')
 listbox.pack(pady=10)
 
+listbox.bind("<Double-Button-1>", open_selected)
 
 
 win.mainloop()

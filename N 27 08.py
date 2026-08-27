@@ -5,6 +5,9 @@ from tkinter import *
 from PIL import Image, ImageTk
 from tkinter import filedialog as fd
 
+def open():
+
+
 window = Tk()
 window.title("PHOTO")
 window.geometry("500x500")
