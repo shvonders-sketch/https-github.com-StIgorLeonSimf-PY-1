@@ -39,8 +39,7 @@ b.pack(pady=10)
 
 listbox=tk.Listbox(win,height=20,width=80,font='arial 10 ')
 listbox.pack(pady=10)
-listbox.bind()=tk.Listbox(win,height=20,width=80,font='arial 10 ')
-listbox.pack(pady=10)
+
 
 
 win.mainloop()
